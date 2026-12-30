@@ -112,6 +112,13 @@ def test_run_together_cells_are_detected():
         assert not _merged(fine), fine
 
 
+def test_code_keeps_indentation_but_can_wrap():
+    sp = '<span class="ltx_lst_space">{}</span>'.format
+    body, _, _ = clean('<div class="ltx_listing"><div class="ltx_listing_data"><a href="data:x">D</a></div>'
+                       f'<div class="ltx_listingline">{sp("  ")}<span>a</span>{sp(" ")}<span>b</span>{sp("   ")}c</div></div>')
+    assert "".join(body.itertext()) == "\u00a0\u00a0a b\u00a0\u00a0 c"
+
+
 # -- links, figures
 
 def test_dangling_links_unwrapped_and_ids_unique():

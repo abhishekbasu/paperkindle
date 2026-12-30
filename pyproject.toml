@@ -2,6 +2,8 @@
 name = "paperkindle"
 version = "0.1.0"
 description = "Convert academic papers (PDF or arXiv) to reflowable, Kindle-friendly EPUB with real math and tables"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.12,<3.14"
 dependencies = [
   "lxml>=5",

@@ -12,6 +12,10 @@ uv run paperkindle a.pdf b.pdf -o books  # several, into ./books
 Then upload the `.epub` at https://www.amazon.com/sendtokindle. Send to Kindle does
 the conversion to Amazon's own format; copying the EPUB over USB does not work.
 
+## Example
+
+[`examples/`](examples) has the EPUB made by `uv run paperkindle 2609.19545`.
+
 ## How it works
 
 | Source | Used when | Equations | Tables |
@@ -33,3 +37,8 @@ the conversion to Amazon's own format; copying the EPUB over USB does not work.
 
 `uv run pytest` runs the tests. The idea was inspired by
 [k2pdfopt](https://github.com/clchiou/k2pdfopt); none of its code is used.
+
+## License
+
+The code is under the [MIT License](LICENSE). The papers in `examples/` are not; each
+keeps the license listed there.

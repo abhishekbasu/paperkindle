@@ -488,10 +488,17 @@ def clean_body(root, warnings: list[str]) -> etree._Element:
             fig.remove(cap)
             fig.insert(0, cap)
             cap.tail = tail
-    # Indentation in code is spaces that HTML would collapse.
-    for sp in by_class(root, "ltx_lst_space"):
-        if sp.text:
-            sp.text = sp.text.replace(" ", "\u00a0")
+    # HTML would collapse the spaces in code. Keep indentation and alignment,
+    # but leave one breakable space between words so long lines can wrap.
+    for data in by_class(root, "ltx_listing_data"):  # a download link
+        remove(data)
+    for ln in by_class(root, "ltx_listingline"):
+        spaces = by_class(ln, "ltx_lst_space")
+        for sp in spaces:
+            n = len(sp.text or "")
+            leading = sp is spaces[0] and "".join(
+                ln.itertext()).lstrip("\n").startswith(" ")
+            sp.text = "\u00a0" * (n if leading else n - 1) + ("" if leading else " " * bool(n))
     _fonts(root)
     for br in root.xpath(".//td//br[last()] | .//th//br[last()]"):
         if br.getnext() is None and not (br.tail or "").strip():

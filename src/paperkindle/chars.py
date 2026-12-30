@@ -95,7 +95,8 @@ class PageChars:
             # rule is an underline or a table line.
             line = [c.size for c in self.chars
                     if abs(c.mid - y) < 6 and l - 40 < c.left < r + 40]
-            if max(c.size for c in num + den) > 0.85 * max(line):
+            # No neighbours at all means the rule just separates large text.
+            if not line or max(c.size for c in num + den) > 0.85 * max(line):
                 continue
             for c in num:
                 c.frac = "num"

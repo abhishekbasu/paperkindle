@@ -6,7 +6,7 @@ import pytest
 from lxml import etree, html
 
 from paperkindle import arxiv
-from paperkindle.chars import Char, rich_text
+from paperkindle.chars import Char, PageChars, rich_text
 from paperkindle.clean import Paper, clean_body, grid_of, local, parse_fragment
 from paperkindle.epub import write_epub
 from paperkindle.pdf import STAMP, _columns_line_up, _merged, heading_level
@@ -145,6 +145,14 @@ def test_sub_and_superscripts():
         + line("k", 105, 98, 7) + line(" in this long line", 109)
     out, _ = rich_text(chars)
     assert "x<sup>2</sup>" in out and "d<sub>k</sub>" in out
+
+
+def test_rule_between_large_text_is_not_a_fraction():
+    page = PageChars.__new__(PageChars)
+    page.chars = line("A", 0, 110, 20) + line("B", 0, 80, 20)
+    rule = NS(get_bounds=lambda: (0, 99.8, 10, 100.2))
+    page._fractions(NS(get_objects=lambda **kw: [rule]))
+    assert not any(c.frac for c in page.chars)
 
 
 @pytest.mark.parametrize("vocab,want", [
